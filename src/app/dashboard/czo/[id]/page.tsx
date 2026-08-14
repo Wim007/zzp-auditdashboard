@@ -17,7 +17,7 @@ import { kvkZoekUrl, bigZoekUrl } from '@/lib/verificatie'
 const docTypeLabel: Record<string, string> = {
   DIPLOMA: 'Diploma', BIG: 'BIG-registratie', VOG: 'VOG',
   BAV: 'Beroepsaansprakelijkheids­verzekering',
-  WKKGZ: 'Wkkgz-klachtaansluiting', SCHOLING: 'Scholing', KVK: 'KvK-uittreksel',
+  WKKGZ: 'Wkkgz-klachtenregeling', SCHOLING: 'Scholing', KVK: 'KvK-uittreksel',
 }
 
 const gezichtspuntKleur: Record<string, string> = {
