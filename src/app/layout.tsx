@@ -6,8 +6,13 @@ import { Providers } from './providers'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
-  title: 'Veiligheidsdashboard — SamenOntzorgen',
-  description: 'Compliance- en veiligheidsdashboard voor zorginstellingen',
+  title: 'SamenOntzorgen Audit Dashboard',
+  description: 'Aantoonbaar en toetsbaar: zo laten we per opdracht zien dat een zelfstandige aan de geldende criteria voldoet.',
+  openGraph: {
+    title: 'SamenOntzorgen Audit Dashboard',
+    description: 'Aantoonbaar en toetsbaar: zo laten we per opdracht zien dat een zelfstandige aan de geldende criteria voldoet.',
+    type: 'website',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
