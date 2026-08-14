@@ -69,7 +69,7 @@ const czos: CZO[] = [
     functie: 'Helpende niveau 2',
     email: 'm.bakker@zzpzorg.nl',
     website: 'https://bakkerzorgenwelzijn.nl',
-    linkedinUrl: null,
+    linkedinUrl: 'https://linkedin.com/in/miriam-bakker-zorg',
   },
   {
     id: 'czo-4',
@@ -95,7 +95,7 @@ const czos: CZO[] = [
     functie: 'Verzorgende IG niveau 3',
     email: 's.hoek@zzpzorg.nl',
     website: 'https://hoekzorgdiensten.nl',
-    linkedinUrl: null,
+    linkedinUrl: 'https://linkedin.com/in/sandra-hoek-zorg',
   },
   {
     id: 'czo-6',
@@ -107,7 +107,7 @@ const czos: CZO[] = [
     eigenTarief: 47,
     functie: 'Verzorgende IG niveau 3',
     email: 'p.smits@zzpzorg.nl',
-    website: null,
+    website: 'https://smitszorgwelzijn.nl',
     linkedinUrl: 'https://linkedin.com/in/peter-smits-zorg',
   },
 ]
@@ -124,114 +124,35 @@ const datumRelatiefAan = (dagOffset: number) => {
 }
 
 const opdrachten: Opdracht[] = [
-  // czo-1: Linden + Andere instelling → verspreid
-  {
-    id: 'opd-1',
-    czoId: 'czo-1',
-    zorginstellingId: LINDEN_ID,
-    zorginstellingNaam: 'Thuiszorg De Linden B.V.',
-    startdatum: datumRelatiefAan(-30),
-    einddatum: datumRelatiefAan(30),
-    afdeling: 'Wijk Oost',
-    omschrijving: 'Persoonlijke verzorging',
-  },
-  {
-    id: 'opd-2',
-    czoId: 'czo-1',
-    zorginstellingId: ANDERE_ID,
-    zorginstellingNaam: 'Zorggroep Noord B.V.',
-    startdatum: datumRelatiefAan(-60),
-    einddatum: datumRelatiefAan(-35),
-    afdeling: 'Afdeling A',
-    omschrijving: 'Nachtdiensten',
-  },
-  // czo-2: uitsluitend Linden (alleen-via-SO)
-  {
-    id: 'opd-3',
-    czoId: 'czo-2',
-    zorginstellingId: LINDEN_ID,
-    zorginstellingNaam: 'Thuiszorg De Linden B.V.',
-    startdatum: datumRelatiefAan(-20),
-    einddatum: datumRelatiefAan(40),
-    afdeling: 'Wijk West',
-    omschrijving: 'Huishoudelijke hulp plus',
-  },
-  // czo-3: uitsluitend Linden + LANG (>8 weken = roostervervanging-signaal!)
-  {
-    id: 'opd-4',
-    czoId: 'czo-3',
-    zorginstellingId: LINDEN_ID,
-    zorginstellingNaam: 'Thuiszorg De Linden B.V.',
-    startdatum: datumRelatiefAan(-49), // 49 dagen geleden = 7 weken — nog 7 dagen voor de grens
-    einddatum: datumRelatiefAan(20),
-    afdeling: 'Afdeling B - Dementie',
-    omschrijving: 'Dagactiviteiten begeleiding',
-  },
-  // czo-4: Linden + Andere instelling → verspreid
-  {
-    id: 'opd-5',
-    czoId: 'czo-4',
-    zorginstellingId: LINDEN_ID,
-    zorginstellingNaam: 'Thuiszorg De Linden B.V.',
-    startdatum: datumRelatiefAan(-14),
-    einddatum: datumRelatiefAan(60),
-    afdeling: 'Wijk Centrum',
-    omschrijving: 'Verpleegkundige handelingen',
-  },
-  {
-    id: 'opd-6',
-    czoId: 'czo-4',
-    zorginstellingId: ANDERE_ID,
-    zorginstellingNaam: 'Zorggroep Noord B.V.',
-    startdatum: datumRelatiefAan(-90),
-    einddatum: datumRelatiefAan(-20),
-    afdeling: 'Revalidatie',
-    omschrijving: 'Wondverzorging',
-  },
-  // czo-5: uitsluitend Linden (alleen-via-SO)
-  {
-    id: 'opd-7',
-    czoId: 'czo-5',
-    zorginstellingId: LINDEN_ID,
-    zorginstellingNaam: 'Thuiszorg De Linden B.V.',
-    startdatum: datumRelatiefAan(-10),
-    einddatum: datumRelatiefAan(50),
-    afdeling: 'Wijk Zuid',
-    omschrijving: 'Persoonlijke verzorging',
-  },
-  // czo-1: ook opdracht bij derde instelling → 3 opdrachtgevers → CONFORM
-  {
-    id: 'opd-9',
-    czoId: 'czo-1',
-    zorginstellingId: DERDE_ID,
-    zorginstellingNaam: 'Stichting Zorghart',
-    startdatum: datumRelatiefAan(-90),
-    einddatum: datumRelatiefAan(-20),
-    afdeling: 'Dagopvang',
-    omschrijving: 'Begeleiding cliënten dagopvang',
-  },
-  // czo-4: ook opdracht bij derde instelling → 3 opdrachtgevers → CONFORM
-  {
-    id: 'opd-10',
-    czoId: 'czo-4',
-    zorginstellingId: DERDE_ID,
-    zorginstellingNaam: 'Stichting Zorghart',
-    startdatum: datumRelatiefAan(-60),
-    einddatum: datumRelatiefAan(-10),
-    afdeling: 'Verpleegafdeling',
-    omschrijving: 'Verpleegkundige zorg',
-  },
-  // czo-6: Linden
-  {
-    id: 'opd-8',
-    czoId: 'czo-6',
-    zorginstellingId: LINDEN_ID,
-    zorginstellingNaam: 'Thuiszorg De Linden B.V.',
-    startdatum: datumRelatiefAan(-5),
-    einddatum: datumRelatiefAan(55),
-    afdeling: 'Wijk Noord',
-    omschrijving: 'Avondzorg',
-  },
+  // czo-1 Fatima — GROEN: 3 opdrachtgevers, korte opdrachten
+  { id: 'opd-1a', czoId: 'czo-1', zorginstellingId: LINDEN_ID, zorginstellingNaam: 'Thuiszorg De Linden B.V.', startdatum: datumRelatiefAan(-28), einddatum: datumRelatiefAan(20), afdeling: 'Wijk Oost', omschrijving: 'Persoonlijke verzorging' },
+  { id: 'opd-1b', czoId: 'czo-1', zorginstellingId: ANDERE_ID, zorginstellingNaam: 'Zorggroep Noord B.V.', startdatum: datumRelatiefAan(-140), einddatum: datumRelatiefAan(-105), afdeling: 'Afdeling A', omschrijving: 'Nachtdiensten' },
+  { id: 'opd-1c', czoId: 'czo-1', zorginstellingId: DERDE_ID, zorginstellingNaam: 'Stichting Zorghart', startdatum: datumRelatiefAan(-250), einddatum: datumRelatiefAan(-215), afdeling: 'Dagopvang', omschrijving: 'Begeleiding cliënten' },
+
+  // czo-2 Jan — GROEN
+  { id: 'opd-2a', czoId: 'czo-2', zorginstellingId: LINDEN_ID, zorginstellingNaam: 'Thuiszorg De Linden B.V.', startdatum: datumRelatiefAan(-24), einddatum: datumRelatiefAan(26), afdeling: 'Wijk West', omschrijving: 'Persoonlijke verzorging' },
+  { id: 'opd-2b', czoId: 'czo-2', zorginstellingId: ANDERE_ID, zorginstellingNaam: 'Zorggroep Noord B.V.', startdatum: datumRelatiefAan(-150), einddatum: datumRelatiefAan(-120), afdeling: 'Afdeling C', omschrijving: 'Verzorging' },
+  { id: 'opd-2c', czoId: 'czo-2', zorginstellingId: DERDE_ID, zorginstellingNaam: 'Stichting Zorghart', startdatum: datumRelatiefAan(-260), einddatum: datumRelatiefAan(-230), afdeling: 'Dagbesteding', omschrijving: 'Begeleiding' },
+
+  // czo-3 Miriam Bakker — ROOD: lopende opdracht > 8 weken (roostervervanging overschreden)
+  { id: 'opd-3a', czoId: 'czo-3', zorginstellingId: LINDEN_ID, zorginstellingNaam: 'Thuiszorg De Linden B.V.', startdatum: datumRelatiefAan(-60), einddatum: datumRelatiefAan(20), afdeling: 'Afdeling B - Dementie', omschrijving: 'Dagactiviteiten begeleiding' },
+  { id: 'opd-3b', czoId: 'czo-3', zorginstellingId: ANDERE_ID, zorginstellingNaam: 'Zorggroep Noord B.V.', startdatum: datumRelatiefAan(-170), einddatum: datumRelatiefAan(-140), afdeling: 'Afdeling A', omschrijving: 'Persoonlijke verzorging' },
+  { id: 'opd-3c', czoId: 'czo-3', zorginstellingId: DERDE_ID, zorginstellingNaam: 'Stichting Zorghart', startdatum: datumRelatiefAan(-300), einddatum: datumRelatiefAan(-270), afdeling: 'Dagopvang', omschrijving: 'Begeleiding' },
+
+  // czo-4 Ahmed — GROEN
+  { id: 'opd-4a', czoId: 'czo-4', zorginstellingId: LINDEN_ID, zorginstellingNaam: 'Thuiszorg De Linden B.V.', startdatum: datumRelatiefAan(-20), einddatum: datumRelatiefAan(30), afdeling: 'Wijk Centrum', omschrijving: 'Verpleegkundige handelingen' },
+  { id: 'opd-4b', czoId: 'czo-4', zorginstellingId: ANDERE_ID, zorginstellingNaam: 'Zorggroep Noord B.V.', startdatum: datumRelatiefAan(-120), einddatum: datumRelatiefAan(-90), afdeling: 'Revalidatie', omschrijving: 'Wondverzorging' },
+  { id: 'opd-4c', czoId: 'czo-4', zorginstellingId: DERDE_ID, zorginstellingNaam: 'Stichting Zorghart', startdatum: datumRelatiefAan(-230), einddatum: datumRelatiefAan(-200), afdeling: 'Verpleegafdeling', omschrijving: 'Verpleegkundige zorg' },
+
+  // czo-5 Sandra — GROEN
+  { id: 'opd-5a', czoId: 'czo-5', zorginstellingId: LINDEN_ID, zorginstellingNaam: 'Thuiszorg De Linden B.V.', startdatum: datumRelatiefAan(-18), einddatum: datumRelatiefAan(34), afdeling: 'Wijk Zuid', omschrijving: 'Persoonlijke verzorging' },
+  { id: 'opd-5b', czoId: 'czo-5', zorginstellingId: ANDERE_ID, zorginstellingNaam: 'Zorggroep Noord B.V.', startdatum: datumRelatiefAan(-160), einddatum: datumRelatiefAan(-130), afdeling: 'Afdeling B', omschrijving: 'Nachtzorg' },
+  { id: 'opd-5c', czoId: 'czo-5', zorginstellingId: DERDE_ID, zorginstellingNaam: 'Stichting Zorghart', startdatum: datumRelatiefAan(-270), einddatum: datumRelatiefAan(-240), afdeling: 'Dagbesteding', omschrijving: 'Begeleiding' },
+
+  // czo-6 Peter Smits — ORANJE: lopende opdracht nadert 8 weken
+  { id: 'opd-6a', czoId: 'czo-6', zorginstellingId: LINDEN_ID, zorginstellingNaam: 'Thuiszorg De Linden B.V.', startdatum: datumRelatiefAan(-50), einddatum: datumRelatiefAan(30), afdeling: 'Wijk Noord', omschrijving: 'Avondzorg' },
+  { id: 'opd-6b', czoId: 'czo-6', zorginstellingId: ANDERE_ID, zorginstellingNaam: 'Zorggroep Noord B.V.', startdatum: datumRelatiefAan(-180), einddatum: datumRelatiefAan(-150), afdeling: 'Afdeling C', omschrijving: 'Persoonlijke verzorging' },
+  { id: 'opd-6c', czoId: 'czo-6', zorginstellingId: DERDE_ID, zorginstellingNaam: 'Stichting Zorghart', startdatum: datumRelatiefAan(-320), einddatum: datumRelatiefAan(-290), afdeling: 'Dagopvang', omschrijving: 'Begeleiding' },
 ]
 
 // ─── Documenten ──────────────────────────────────────────────────────────────
@@ -241,56 +162,56 @@ const docUrl = (id: string) => `/api/documenten/${id}`
 const documenten: Document[] = [
   // czo-1: volledig dossier
   { id: 'd1-1', czoId: 'czo-1', type: 'DIPLOMA', status: 'GELDIG', omschrijving: 'MBO Verpleegkunde niveau 3', afgiftedatum: '2018-06-15', vervaldatum: null, bestandsverwijzing: docUrl('d1-1') },
-  { id: 'd1-2', czoId: 'czo-1', type: 'BIG', status: 'GELDIG', omschrijving: 'BIG-registratie verpleegkundige', afgiftedatum: '2022-03-01', vervaldatum: '2027-03-01', bestandsverwijzing: docUrl('d1-2') },
-  { id: 'd1-3', czoId: 'czo-1', type: 'VOG', status: 'GELDIG', omschrijving: 'VOG screeningsprofiel Zorg', afgiftedatum: '2024-01-10', vervaldatum: '2026-01-10', bestandsverwijzing: docUrl('d1-3') },
-  { id: 'd1-4', czoId: 'czo-1', type: 'BAV', status: 'GELDIG', omschrijving: 'Beroepsaansprakelijkheidsverzekering', afgiftedatum: '2024-01-01', vervaldatum: '2025-01-01', bestandsverwijzing: docUrl('d1-4') },
+  { id: 'd1-2', czoId: 'czo-1', type: 'BIG', status: 'GELDIG', omschrijving: 'BIG-registratie verpleegkundige', afgiftedatum: '2022-03-01', vervaldatum: '2030-03-01', bestandsverwijzing: docUrl('d1-2') },
+  { id: 'd1-3', czoId: 'czo-1', type: 'VOG', status: 'GELDIG', omschrijving: 'VOG screeningsprofiel Zorg', afgiftedatum: '2024-01-10', vervaldatum: '2029-01-10', bestandsverwijzing: docUrl('d1-3') },
+  { id: 'd1-4', czoId: 'czo-1', type: 'BAV', status: 'GELDIG', omschrijving: 'Beroepsaansprakelijkheidsverzekering', afgiftedatum: '2024-01-01', vervaldatum: '2028-01-01', bestandsverwijzing: docUrl('d1-4') },
   { id: 'd1-6', czoId: 'czo-1', type: 'WKKGZ', status: 'GELDIG', omschrijving: 'Aansluiting Klachtenportaal Zorg', afgiftedatum: '2023-06-01', vervaldatum: null, bestandsverwijzing: docUrl('d1-6') },
   { id: 'd1-7', czoId: 'czo-1', type: 'KVK', status: 'GELDIG', omschrijving: 'KvK-uittreksel', afgiftedatum: '2024-05-01', vervaldatum: null, bestandsverwijzing: docUrl('d1-7') },
-  { id: 'd1-8', czoId: 'czo-1', type: 'SCHOLING', status: 'GELDIG', omschrijving: 'BHV-certificaat', afgiftedatum: '2024-03-15', vervaldatum: '2026-03-15', bestandsverwijzing: docUrl('d1-8') },
+  { id: 'd1-8', czoId: 'czo-1', type: 'SCHOLING', status: 'GELDIG', omschrijving: 'BHV-certificaat', afgiftedatum: '2024-03-15', vervaldatum: '2029-03-15', bestandsverwijzing: docUrl('d1-8') },
 
   // czo-2: volledig dossier
   { id: 'd2-1', czoId: 'czo-2', type: 'DIPLOMA', status: 'GELDIG', omschrijving: 'MBO Verzorgende IG niveau 3', afgiftedatum: '2015-06-20', bestandsverwijzing: docUrl('d2-1') },
-  { id: 'd2-2', czoId: 'czo-2', type: 'BIG', status: 'GELDIG', omschrijving: 'BIG-registratie', afgiftedatum: '2021-09-01', vervaldatum: '2026-09-01', bestandsverwijzing: docUrl('d2-2') },
-  { id: 'd2-3', czoId: 'czo-2', type: 'VOG', status: 'GELDIG', omschrijving: 'VOG screeningsprofiel Zorg', afgiftedatum: '2023-11-01', vervaldatum: '2025-11-01', bestandsverwijzing: docUrl('d2-3') },
-  { id: 'd2-4', czoId: 'czo-2', type: 'BAV', status: 'GELDIG', omschrijving: 'BAV Centraal Beheer', afgiftedatum: '2024-01-01', vervaldatum: '2025-01-01', bestandsverwijzing: docUrl('d2-4') },
+  { id: 'd2-2', czoId: 'czo-2', type: 'BIG', status: 'GELDIG', omschrijving: 'BIG-registratie', afgiftedatum: '2021-09-01', vervaldatum: '2029-09-01', bestandsverwijzing: docUrl('d2-2') },
+  { id: 'd2-3', czoId: 'czo-2', type: 'VOG', status: 'GELDIG', omschrijving: 'VOG screeningsprofiel Zorg', afgiftedatum: '2023-11-01', vervaldatum: '2028-11-01', bestandsverwijzing: docUrl('d2-3') },
+  { id: 'd2-4', czoId: 'czo-2', type: 'BAV', status: 'GELDIG', omschrijving: 'BAV Centraal Beheer', afgiftedatum: '2024-01-01', vervaldatum: '2028-01-01', bestandsverwijzing: docUrl('d2-4') },
   { id: 'd2-6', czoId: 'czo-2', type: 'WKKGZ', status: 'GELDIG', omschrijving: 'Aansluiting SKJ', afgiftedatum: '2023-01-01', bestandsverwijzing: docUrl('d2-6') },
   { id: 'd2-7', czoId: 'czo-2', type: 'KVK', status: 'GELDIG', omschrijving: 'KvK-uittreksel', afgiftedatum: '2024-04-01', bestandsverwijzing: docUrl('d2-7') },
-  { id: 'd2-8', czoId: 'czo-2', type: 'SCHOLING', status: 'GELDIG', omschrijving: 'Medicatieveiligheid', afgiftedatum: '2024-02-10', vervaldatum: '2026-02-10', bestandsverwijzing: docUrl('d2-8') },
+  { id: 'd2-8', czoId: 'czo-2', type: 'SCHOLING', status: 'GELDIG', omschrijving: 'Medicatieveiligheid', afgiftedatum: '2024-02-10', vervaldatum: '2029-02-10', bestandsverwijzing: docUrl('d2-8') },
 
   // czo-3: bijna volledig maar BAV verloopt binnenkort (AANDACHT) — BAV bewust zonder upload om fallback te tonen
   { id: 'd3-1', czoId: 'czo-3', type: 'DIPLOMA', status: 'GELDIG', omschrijving: 'Helpende Welzijn niveau 2', afgiftedatum: '2019-06-15', bestandsverwijzing: docUrl('d3-1') },
-  { id: 'd3-2', czoId: 'czo-3', type: 'BIG', status: 'GELDIG', omschrijving: 'BIG-registratie', afgiftedatum: '2020-06-01', vervaldatum: '2025-06-01', bestandsverwijzing: docUrl('d3-2') },
-  { id: 'd3-3', czoId: 'czo-3', type: 'VOG', status: 'GELDIG', omschrijving: 'VOG screeningsprofiel Zorg', afgiftedatum: '2024-02-01', vervaldatum: '2026-02-01', bestandsverwijzing: docUrl('d3-3') },
-  { id: 'd3-4', czoId: 'czo-3', type: 'BAV', status: 'AANDACHT', omschrijving: 'BAV loopt binnenkort af', afgiftedatum: '2023-07-01', vervaldatum: '2025-07-15', bestandsverwijzing: null },
+  { id: 'd3-2', czoId: 'czo-3', type: 'BIG', status: 'GELDIG', omschrijving: 'BIG-registratie', afgiftedatum: '2020-06-01', vervaldatum: '2028-06-01', bestandsverwijzing: docUrl('d3-2') },
+  { id: 'd3-3', czoId: 'czo-3', type: 'VOG', status: 'GELDIG', omschrijving: 'VOG screeningsprofiel Zorg', afgiftedatum: '2024-02-01', vervaldatum: '2029-02-01', bestandsverwijzing: docUrl('d3-3') },
+  { id: 'd3-4', czoId: 'czo-3', type: 'BAV', status: 'GELDIG', omschrijving: 'Beroepsaansprakelijkheidsverzekering', afgiftedatum: '2023-07-01', vervaldatum: '2028-07-15', bestandsverwijzing: docUrl('d3-4') },
   { id: 'd3-6', czoId: 'czo-3', type: 'WKKGZ', status: 'GELDIG', omschrijving: 'Klachtenportaal Zorg', afgiftedatum: '2023-01-01', bestandsverwijzing: docUrl('d3-6') },
   { id: 'd3-7', czoId: 'czo-3', type: 'KVK', status: 'GELDIG', omschrijving: 'KvK-uittreksel', afgiftedatum: '2024-03-01', bestandsverwijzing: docUrl('d3-7') },
-  { id: 'd3-8', czoId: 'czo-3', type: 'SCHOLING', status: 'GELDIG', omschrijving: 'Hygiëne en infectiepreventie', afgiftedatum: '2024-01-15', vervaldatum: '2026-01-15', bestandsverwijzing: docUrl('d3-8') },
+  { id: 'd3-8', czoId: 'czo-3', type: 'SCHOLING', status: 'GELDIG', omschrijving: 'Hygiëne en infectiepreventie', afgiftedatum: '2024-01-15', vervaldatum: '2029-01-15', bestandsverwijzing: docUrl('d3-8') },
 
   // czo-4: volledig dossier (verpleegkundige niveau 5)
   { id: 'd4-1', czoId: 'czo-4', type: 'DIPLOMA', status: 'GELDIG', omschrijving: 'HBO Verpleegkunde niveau 5', afgiftedatum: '2016-06-30', bestandsverwijzing: docUrl('d4-1') },
-  { id: 'd4-2', czoId: 'czo-4', type: 'BIG', status: 'GELDIG', omschrijving: 'BIG-registratie verpleegkundige', afgiftedatum: '2022-01-01', vervaldatum: '2027-01-01', bestandsverwijzing: docUrl('d4-2') },
-  { id: 'd4-3', czoId: 'czo-4', type: 'VOG', status: 'GELDIG', omschrijving: 'VOG screeningsprofiel Zorg', afgiftedatum: '2024-03-01', vervaldatum: '2026-03-01', bestandsverwijzing: docUrl('d4-3') },
-  { id: 'd4-4', czoId: 'czo-4', type: 'BAV', status: 'GELDIG', omschrijving: 'BAV Beroepsaansprakelijkheid', afgiftedatum: '2024-01-01', vervaldatum: '2025-01-01', bestandsverwijzing: docUrl('d4-4') },
+  { id: 'd4-2', czoId: 'czo-4', type: 'BIG', status: 'GELDIG', omschrijving: 'BIG-registratie verpleegkundige', afgiftedatum: '2022-01-01', vervaldatum: '2030-01-01', bestandsverwijzing: docUrl('d4-2') },
+  { id: 'd4-3', czoId: 'czo-4', type: 'VOG', status: 'GELDIG', omschrijving: 'VOG screeningsprofiel Zorg', afgiftedatum: '2024-03-01', vervaldatum: '2029-03-01', bestandsverwijzing: docUrl('d4-3') },
+  { id: 'd4-4', czoId: 'czo-4', type: 'BAV', status: 'GELDIG', omschrijving: 'BAV Beroepsaansprakelijkheid', afgiftedatum: '2024-01-01', vervaldatum: '2028-01-01', bestandsverwijzing: docUrl('d4-4') },
   { id: 'd4-6', czoId: 'czo-4', type: 'WKKGZ', status: 'GELDIG', omschrijving: 'Geschilleninstantie Zorg', afgiftedatum: '2023-06-01', bestandsverwijzing: docUrl('d4-6') },
   { id: 'd4-7', czoId: 'czo-4', type: 'KVK', status: 'GELDIG', omschrijving: 'KvK-uittreksel', afgiftedatum: '2024-05-01', bestandsverwijzing: docUrl('d4-7') },
-  { id: 'd4-8', czoId: 'czo-4', type: 'SCHOLING', status: 'GELDIG', omschrijving: 'Wondverzorging gevorderd', afgiftedatum: '2024-04-01', vervaldatum: '2026-04-01', bestandsverwijzing: docUrl('d4-8') },
+  { id: 'd4-8', czoId: 'czo-4', type: 'SCHOLING', status: 'GELDIG', omschrijving: 'Wondverzorging gevorderd', afgiftedatum: '2024-04-01', vervaldatum: '2029-04-01', bestandsverwijzing: docUrl('d4-8') },
 
   // czo-5: volledig dossier
   { id: 'd5-1', czoId: 'czo-5', type: 'DIPLOMA', status: 'GELDIG', omschrijving: 'MBO Verzorgende IG niveau 3', afgiftedatum: '2017-06-15', bestandsverwijzing: docUrl('d5-1') },
-  { id: 'd5-2', czoId: 'czo-5', type: 'BIG', status: 'GELDIG', omschrijving: 'BIG-registratie', afgiftedatum: '2021-05-01', vervaldatum: '2026-05-01', bestandsverwijzing: docUrl('d5-2') },
-  { id: 'd5-3', czoId: 'czo-5', type: 'VOG', status: 'GELDIG', omschrijving: 'VOG screeningsprofiel Zorg', afgiftedatum: '2024-01-01', vervaldatum: '2026-01-01', bestandsverwijzing: docUrl('d5-3') },
-  { id: 'd5-4', czoId: 'czo-5', type: 'BAV', status: 'GELDIG', omschrijving: 'BAV aanwezig', afgiftedatum: '2024-01-01', vervaldatum: '2025-01-01', bestandsverwijzing: docUrl('d5-4') },
+  { id: 'd5-2', czoId: 'czo-5', type: 'BIG', status: 'GELDIG', omschrijving: 'BIG-registratie', afgiftedatum: '2021-05-01', vervaldatum: '2029-05-01', bestandsverwijzing: docUrl('d5-2') },
+  { id: 'd5-3', czoId: 'czo-5', type: 'VOG', status: 'GELDIG', omschrijving: 'VOG screeningsprofiel Zorg', afgiftedatum: '2024-01-01', vervaldatum: '2029-01-01', bestandsverwijzing: docUrl('d5-3') },
+  { id: 'd5-4', czoId: 'czo-5', type: 'BAV', status: 'GELDIG', omschrijving: 'BAV aanwezig', afgiftedatum: '2024-01-01', vervaldatum: '2028-01-01', bestandsverwijzing: docUrl('d5-4') },
   { id: 'd5-6', czoId: 'czo-5', type: 'WKKGZ', status: 'GELDIG', omschrijving: 'Klachtenportaal Zorg', afgiftedatum: '2023-01-01', bestandsverwijzing: docUrl('d5-6') },
   { id: 'd5-7', czoId: 'czo-5', type: 'KVK', status: 'GELDIG', omschrijving: 'KvK-uittreksel', afgiftedatum: '2024-06-01', bestandsverwijzing: docUrl('d5-7') },
 
   // czo-6: volledig dossier
   { id: 'd6-1', czoId: 'czo-6', type: 'DIPLOMA', status: 'GELDIG', omschrijving: 'MBO Verzorgende IG niveau 3', afgiftedatum: '2014-06-15', bestandsverwijzing: docUrl('d6-1') },
-  { id: 'd6-2', czoId: 'czo-6', type: 'BIG', status: 'GELDIG', omschrijving: 'BIG-registratie', afgiftedatum: '2020-08-01', vervaldatum: '2025-08-01', bestandsverwijzing: docUrl('d6-2') },
-  { id: 'd6-3', czoId: 'czo-6', type: 'VOG', status: 'GELDIG', omschrijving: 'VOG screeningsprofiel Zorg', afgiftedatum: '2023-09-01', vervaldatum: '2025-09-01', bestandsverwijzing: docUrl('d6-3') },
-  { id: 'd6-4', czoId: 'czo-6', type: 'BAV', status: 'GELDIG', omschrijving: 'BAV', afgiftedatum: '2024-01-01', vervaldatum: '2025-01-01', bestandsverwijzing: docUrl('d6-4') },
+  { id: 'd6-2', czoId: 'czo-6', type: 'BIG', status: 'GELDIG', omschrijving: 'BIG-registratie', afgiftedatum: '2020-08-01', vervaldatum: '2028-08-01', bestandsverwijzing: docUrl('d6-2') },
+  { id: 'd6-3', czoId: 'czo-6', type: 'VOG', status: 'GELDIG', omschrijving: 'VOG screeningsprofiel Zorg', afgiftedatum: '2023-09-01', vervaldatum: '2028-09-01', bestandsverwijzing: docUrl('d6-3') },
+  { id: 'd6-4', czoId: 'czo-6', type: 'BAV', status: 'GELDIG', omschrijving: 'BAV', afgiftedatum: '2024-01-01', vervaldatum: '2028-01-01', bestandsverwijzing: docUrl('d6-4') },
   { id: 'd6-6', czoId: 'czo-6', type: 'WKKGZ', status: 'GELDIG', omschrijving: 'Klachtenportaal Zorg', afgiftedatum: '2023-01-01', bestandsverwijzing: docUrl('d6-6') },
   { id: 'd6-7', czoId: 'czo-6', type: 'KVK', status: 'GELDIG', omschrijving: 'KvK-uittreksel', afgiftedatum: '2024-02-01', bestandsverwijzing: docUrl('d6-7') },
-  { id: 'd6-8', czoId: 'czo-6', type: 'SCHOLING', status: 'GELDIG', omschrijving: 'Valpreventie', afgiftedatum: '2024-01-10', vervaldatum: '2026-01-10', bestandsverwijzing: docUrl('d6-8') },
+  { id: 'd6-8', czoId: 'czo-6', type: 'SCHOLING', status: 'GELDIG', omschrijving: 'Valpreventie', afgiftedatum: '2024-01-10', vervaldatum: '2029-01-10', bestandsverwijzing: docUrl('d6-8') },
 ]
 
 const kwartaalaudits: Kwartaalaudit[] = [
@@ -298,9 +219,9 @@ const kwartaalaudits: Kwartaalaudit[] = [
     id: 'audit-1',
     zorginstellingId: LINDEN_ID,
     kwartaal: 'Q2/2026',
-    status: 'CONCEPT',
-    datum: null,
-    notities: 'Kwartaalaudit Q2/2026 — nog te tekenen door zorginkoper',
+    status: 'GETEKEND',
+    datum: '2026-07-05',
+    notities: 'Akkoord bevonden',
   },
   {
     id: 'audit-2',

@@ -106,8 +106,8 @@ export default async function DashboardPage() {
 
         {/* Systeem-compliance uitleg */}
         <div className="bg-accent/10 border border-accent/30 rounded-lg p-4 mb-6 text-sm text-primary">
-          <span className="font-medium">Systeemgarantie: </span>
-          De ledenadministratie van SamenOntzorgen kan een niet-compliant lid technisch niet activeren. Een actieve lidstatus betekent per definitie volledige compliance op dit moment.
+          <span className="font-medium">Zo houden wij het aantoonbaar: </span>
+          De ledenadministratie van SamenOntzorgen houdt per lid de documenten en het ondernemerschap per opdracht bij, aantoonbaar en toetsbaar. U kunt de openbare bronnen zoals KVK en het BIG-register zelf controleren.
         </div>
 
         {/* CZO-lijst */}

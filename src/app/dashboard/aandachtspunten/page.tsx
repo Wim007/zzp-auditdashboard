@@ -65,7 +65,7 @@ export default async function AandachtspuntenPage() {
         {open.length === 0 && (
           <div className="bg-green-50 border border-green-200 rounded-xl p-6 text-center">
             <p className="text-green-800 font-medium">Geen openstaande aandachtspunten</p>
-            <p className="text-sm text-green-600 mt-1">Alle CZO's zijn volledig compliant.</p>
+            <p className="text-sm text-green-600 mt-1">Alles is aantoonbaar op orde.</p>
           </div>
         )}
 

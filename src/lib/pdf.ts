@@ -83,11 +83,11 @@ function bouwPaginaInhoud(params: {
     ),
     // Systeemverklaring
     React.createElement(View, { key: 'verklaring', style: stijlen.verklaring },
-      React.createElement(Text, { style: { fontWeight: 'bold', marginBottom: 4 } }, 'Verklaring systeem-compliance'),
+      React.createElement(Text, { style: { fontWeight: 'bold', marginBottom: 4 } }, 'Aantoonbaarheidsoverzicht'),
       React.createElement(Text, {},
         'De onderstaande CZOs zijn op de hierboven vermelde datum actief als lid van SamenOntzorgen Cooperatie U.A. ' +
-        'De ledenadministratie kan een niet-compliant lid technisch niet activeren: pas als alle vereiste documenten zijn ingevoerd en gecontroleerd, ' +
-        'wordt een lid als actief geregistreerd. De actieve lidstatus impliceert per definitie volledige compliance op het moment van genereren.'
+        'Per lid worden de documenten en het ondernemerschap per opdracht aantoonbaar en toetsbaar bijgehouden. ' +
+        'De opgenomen bronnen, zoals KVK en het BIG-register, zijn openbaar en zelf te controleren. Dit pakket is een aantoonbaarheidsoverzicht en geen absolute juridische garantie.'
       ),
     ),
   ]

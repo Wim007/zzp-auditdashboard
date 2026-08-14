@@ -99,8 +99,8 @@ export default async function CZODetailPage({ params }: { params: { id: string }
 
         {/* Systeem-compliance melding */}
         <div className="bg-accent/10 border border-accent/30 rounded-lg px-4 py-3 text-sm text-primary mb-4">
-          Status als lid: <span className="font-medium">{czo.status === 'ACTIEF' ? 'Actief — volledig compliant' : 'Hold — niet actief als lid'}</span>.
-          Het systeem kan een niet-compliant lid niet activeren.
+          Status als lid: <span className="font-medium">{czo.status === 'ACTIEF' ? 'Actief lid' : 'Hold, niet actief als lid'}</span>.
+          Documenten en ondernemerschap worden per opdracht aantoonbaar en toetsbaar bijgehouden.
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 mb-8">
