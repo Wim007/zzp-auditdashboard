@@ -79,7 +79,7 @@ export default async function DashboardPage() {
         <div className="flex items-start justify-between gap-3 mb-6 sm:mb-8">
           <div className="min-w-0">
             <h1 className="text-xl sm:text-2xl font-bold text-gray-900 truncate">{zorginstelling.naam}</h1>
-            <p className="text-sm text-gray-500 mt-1">Kwartaaloverzicht Q2/2026</p>
+            <p className="text-sm text-gray-500 mt-1">Kwartaaloverzicht {huidigKwartaal()}</p>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
             <StatusBadge status={overigeStatus} />
@@ -158,6 +158,11 @@ export default async function DashboardPage() {
       </main>
     </div>
   )
+}
+
+function huidigKwartaal() {
+  const d = new Date()
+  return `Q${Math.floor(d.getMonth() / 3) + 1}/${d.getFullYear()}`
 }
 
 function MetricCard({

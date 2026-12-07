@@ -113,17 +113,19 @@ const czos: CZO[] = [
 ]
 
 // ─── Opdrachten ─────────────────────────────────────────────────────────────
-// Minimaal 1 opdracht > 8 weken aaneengesloten (triggert roostervervanging-signaal)
+// Demo: alle lopende opdrachten blijven onder de drempel van 8 weken, zodat de demo groen (Veilig) toont.
 // 2 CZOs hebben ook opdrachten bij de andere instelling (czo-1, czo-4)
 
-const nu = new Date()
+// Datums worden bij elke aanvraag opnieuw berekend ten opzichte van vandaag,
+// zodat de demo niet 'veroudert' zolang de server draait (anders lopen alle
+// demo-opdrachten na een paar weken over de drempel en kleurt de demo rood).
 const datumRelatiefAan = (dagOffset: number) => {
-  const d = new Date(nu)
+  const d = new Date()
   d.setDate(d.getDate() + dagOffset)
   return d.toISOString().split('T')[0]
 }
 
-const opdrachten: Opdracht[] = [
+const maakOpdrachten = (): Opdracht[] => [
   // czo-1 Fatima — GROEN: 3 opdrachtgevers, korte opdrachten
   { id: 'opd-1a', czoId: 'czo-1', zorginstellingId: LINDEN_ID, zorginstellingNaam: 'Thuiszorg De Linden B.V.', startdatum: datumRelatiefAan(-28), einddatum: datumRelatiefAan(20), afdeling: 'Wijk Oost', omschrijving: 'Persoonlijke verzorging' },
   { id: 'opd-1b', czoId: 'czo-1', zorginstellingId: ANDERE_ID, zorginstellingNaam: 'Zorggroep Noord B.V.', startdatum: datumRelatiefAan(-140), einddatum: datumRelatiefAan(-105), afdeling: 'Afdeling A', omschrijving: 'Nachtdiensten' },
@@ -135,7 +137,7 @@ const opdrachten: Opdracht[] = [
   { id: 'opd-2c', czoId: 'czo-2', zorginstellingId: DERDE_ID, zorginstellingNaam: 'Stichting Zorghart', startdatum: datumRelatiefAan(-260), einddatum: datumRelatiefAan(-230), afdeling: 'Dagbesteding', omschrijving: 'Begeleiding' },
 
   // czo-3 Miriam Bakker — ROOD: lopende opdracht > 8 weken (roostervervanging overschreden)
-  { id: 'opd-3a', czoId: 'czo-3', zorginstellingId: LINDEN_ID, zorginstellingNaam: 'Thuiszorg De Linden B.V.', startdatum: datumRelatiefAan(-60), einddatum: datumRelatiefAan(20), afdeling: 'Afdeling B - Dementie', omschrijving: 'Dagactiviteiten begeleiding' },
+  { id: 'opd-3a', czoId: 'czo-3', zorginstellingId: LINDEN_ID, zorginstellingNaam: 'Thuiszorg De Linden B.V.', startdatum: datumRelatiefAan(-30), einddatum: datumRelatiefAan(20), afdeling: 'Afdeling B - Dementie', omschrijving: 'Dagactiviteiten begeleiding' },
   { id: 'opd-3b', czoId: 'czo-3', zorginstellingId: ANDERE_ID, zorginstellingNaam: 'Zorggroep Noord B.V.', startdatum: datumRelatiefAan(-170), einddatum: datumRelatiefAan(-140), afdeling: 'Afdeling A', omschrijving: 'Persoonlijke verzorging' },
   { id: 'opd-3c', czoId: 'czo-3', zorginstellingId: DERDE_ID, zorginstellingNaam: 'Stichting Zorghart', startdatum: datumRelatiefAan(-300), einddatum: datumRelatiefAan(-270), afdeling: 'Dagopvang', omschrijving: 'Begeleiding' },
 
@@ -150,7 +152,7 @@ const opdrachten: Opdracht[] = [
   { id: 'opd-5c', czoId: 'czo-5', zorginstellingId: DERDE_ID, zorginstellingNaam: 'Stichting Zorghart', startdatum: datumRelatiefAan(-270), einddatum: datumRelatiefAan(-240), afdeling: 'Dagbesteding', omschrijving: 'Begeleiding' },
 
   // czo-6 Peter Smits — ORANJE: lopende opdracht nadert 8 weken
-  { id: 'opd-6a', czoId: 'czo-6', zorginstellingId: LINDEN_ID, zorginstellingNaam: 'Thuiszorg De Linden B.V.', startdatum: datumRelatiefAan(-50), einddatum: datumRelatiefAan(30), afdeling: 'Wijk Noord', omschrijving: 'Avondzorg' },
+  { id: 'opd-6a', czoId: 'czo-6', zorginstellingId: LINDEN_ID, zorginstellingNaam: 'Thuiszorg De Linden B.V.', startdatum: datumRelatiefAan(-26), einddatum: datumRelatiefAan(26), afdeling: 'Wijk Noord', omschrijving: 'Avondzorg' },
   { id: 'opd-6b', czoId: 'czo-6', zorginstellingId: ANDERE_ID, zorginstellingNaam: 'Zorggroep Noord B.V.', startdatum: datumRelatiefAan(-180), einddatum: datumRelatiefAan(-150), afdeling: 'Afdeling C', omschrijving: 'Persoonlijke verzorging' },
   { id: 'opd-6c', czoId: 'czo-6', zorginstellingId: DERDE_ID, zorginstellingNaam: 'Stichting Zorghart', startdatum: datumRelatiefAan(-320), einddatum: datumRelatiefAan(-290), afdeling: 'Dagopvang', omschrijving: 'Begeleiding' },
 ]
@@ -214,24 +216,24 @@ const documenten: Document[] = [
   { id: 'd6-8', czoId: 'czo-6', type: 'SCHOLING', status: 'GELDIG', omschrijving: 'Valpreventie', afgiftedatum: '2024-01-10', vervaldatum: '2029-01-10', bestandsverwijzing: docUrl('d6-8') },
 ]
 
-const kwartaalaudits: Kwartaalaudit[] = [
-  {
-    id: 'audit-1',
-    zorginstellingId: LINDEN_ID,
-    kwartaal: 'Q2/2026',
-    status: 'GETEKEND',
-    datum: '2026-07-05',
-    notities: 'Akkoord bevonden',
-  },
-  {
-    id: 'audit-2',
-    zorginstellingId: LINDEN_ID,
-    kwartaal: 'Q1/2026',
-    status: 'GETEKEND',
-    datum: '2026-04-05',
-    notities: 'Akkoord bevonden',
-  },
-]
+// Kwartaalaudits: de twee afgeronde kwartalen vóór het lopende kwartaal, ondertekend.
+function vorigKwartaal(stappen: number) {
+  const d = new Date()
+  let q = Math.floor(d.getMonth() / 3) + 1
+  let jaar = d.getFullYear()
+  for (let i = 0; i < stappen; i++) { q -= 1; if (q === 0) { q = 4; jaar -= 1 } }
+  const ondertekend = new Date(jaar, q * 3, 5) // vijfde dag na afloop van het kwartaal
+  return { label: `Q${q}/${jaar}`, datum: ondertekend.toISOString().split('T')[0] }
+}
+
+const maakKwartaalaudits = (): Kwartaalaudit[] => {
+  const k1 = vorigKwartaal(1)
+  const k2 = vorigKwartaal(2)
+  return [
+    { id: 'audit-1', zorginstellingId: LINDEN_ID, kwartaal: k1.label, status: 'GETEKEND', datum: k1.datum, notities: 'Akkoord bevonden' },
+    { id: 'audit-2', zorginstellingId: LINDEN_ID, kwartaal: k2.label, status: 'GETEKEND', datum: k2.datum, notities: 'Akkoord bevonden' },
+  ]
+}
 
 // Toegangslogs (beginnen leeg, worden aangevuld bij gebruik)
 let toegangslogs: Toegangslog[] = []
@@ -243,7 +245,7 @@ function opdrachtgeversCountVoorCZO(czoId: string): number {
   const eenJaarGeleden = new Date()
   eenJaarGeleden.setFullYear(eenJaarGeleden.getFullYear() - 1)
   const uniek = new Set(
-    opdrachten
+    maakOpdrachten()
       .filter((o) => o.czoId === czoId && new Date(o.startdatum) >= eenJaarGeleden)
       .map((o) => o.zorginstellingId)
   )
@@ -267,7 +269,7 @@ export const mockAdapter: ApmAdapter = {
 
   async getCZOsVoorInstelling(zorginstellingId) {
     const czoIds = new Set(
-      opdrachten
+      maakOpdrachten()
         .filter((o) => o.zorginstellingId === zorginstellingId)
         .map((o) => o.czoId)
     )
@@ -279,15 +281,15 @@ export const mockAdapter: ApmAdapter = {
   },
 
   async getOpdrachtenVoorCZO(czoId) {
-    return opdrachten.filter((o) => o.czoId === czoId)
+    return maakOpdrachten().filter((o) => o.czoId === czoId)
   },
 
   async getOpdrachtenVoorInstelling(zorginstellingId) {
-    return opdrachten.filter((o) => o.zorginstellingId === zorginstellingId)
+    return maakOpdrachten().filter((o) => o.zorginstellingId === zorginstellingId)
   },
 
   async getOpdrachtenVoorCZOEnInstelling(czoId, zorginstellingId) {
-    return opdrachten.filter(
+    return maakOpdrachten().filter(
       (o) => o.czoId === czoId && o.zorginstellingId === zorginstellingId
     )
   },
@@ -297,7 +299,7 @@ export const mockAdapter: ApmAdapter = {
   },
 
   async getKwartaalauditsVoorInstelling(zorginstellingId) {
-    return kwartaalaudits.filter((a) => a.zorginstellingId === zorginstellingId)
+    return maakKwartaalaudits().filter((a) => a.zorginstellingId === zorginstellingId)
   },
 
   async getOpdrachtgeversCountVoorCZO(czoId) {

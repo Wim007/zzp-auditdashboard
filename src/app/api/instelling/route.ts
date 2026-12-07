@@ -81,7 +81,7 @@ export async function GET() {
 
   const overzicht: InstellingOverzicht = {
     zorginstelling,
-    kwartaal: 'Q2/2026',
+    kwartaal: `Q${Math.floor(new Date().getMonth() / 3) + 1}/${new Date().getFullYear()}`,
     visueleStatus: berekenVisueleStatusVoorInstelling(aandachtspunten),
     aantalActieveCzos: czos.length,
     aantalLopendOpdrachten: opdrachtenInstelling.filter((o) => !o.einddatum || new Date(o.einddatum) >= new Date()).length,
